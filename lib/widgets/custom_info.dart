@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class CustomInformation extends StatelessWidget {
@@ -11,6 +12,10 @@ class CustomInformation extends StatelessWidget {
     required this.description,
     this.imageUrl,
     this.icon,
+    this.profileImageUrl = '',
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfile = false,
   });
 
   final String name;
@@ -18,6 +23,10 @@ class CustomInformation extends StatelessWidget {
   final String description;
   final String? imageUrl;
   final Widget? icon;
+  final String profileImageUrl;
+  final String date;
+  final int numOfLikes;
+  final bool atProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -40,38 +49,65 @@ class CustomInformation extends StatelessWidget {
       );
     }
 
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          leading,
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: 16.sp,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
+    return InkWell(
+      onTap: atProfile
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => DetailScreen(
+                    userName: name,
+                    postContent: description,
+                    date: date,
+                    numOfLikes: numOfLikes,
+                    imageUrl: imageUrl ?? '',
+                    profileImageUrl: profileImageUrl,
+                  ),
                 ),
-                CustomText(
-                  text: post,
-                  fontSize: 13.sp,
-                  color: Colors.black,
-                ),
-                CustomText(
-                  text: description,
-                  fontSize: 12.sp,
-                  color: Colors.grey,
-                  fontstyle: FontStyle.italic,
-                ),
-              ],
+              );
+            },
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            leading,
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: 16.sp,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  CustomText(
+                    text: post,
+                    fontSize: 13.sp,
+                    color: Colors.black,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: 12.sp,
+                    color: Colors.grey,
+                    fontstyle: FontStyle.italic,
+                  ),
+                  if (date.isNotEmpty) ...[
+                    SizedBox(height: 4.h),
+                    CustomText(
+                      text: date,
+                      fontSize: 12.sp,
+                      color: Colors.grey.shade400,
+                    ),
+                  ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
